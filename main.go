@@ -8,12 +8,13 @@ import (
 
 	"github.com/davidfung/peacock/probe/alive"
 	"github.com/davidfung/peacock/probe/motd"
+	"github.com/davidfung/peacock/probe/speed"
 )
 
 const chanSize = 100
 
 func addTS(msg string) string {
-	msg = fmt.Sprintf("[%s] %s", time.Now().Format("060102 150405"), msg)
+	msg = fmt.Sprintf("[%s] %s", time.Now().Format("060102:150405"), msg)
 	return msg
 }
 
@@ -32,6 +33,7 @@ func streamHandler(w http.ResponseWriter, r *http.Request) {
 
 	alive.Load(ch)
 	motd.Load(ch)
+	speed.Load(ch)
 
 	for {
 		select {

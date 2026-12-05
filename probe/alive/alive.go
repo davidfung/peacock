@@ -13,7 +13,6 @@ func send(out chan<- string) {
 }
 
 func Load(out chan<- string) {
-	send(out)
 	go func() {
 		const interval = 1 * time.Hour
 		ticker := time.NewTicker(interval)

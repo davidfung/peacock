@@ -1,15 +1,8 @@
 = TODO
 
-[ ] restructure the load of modules
+[ ] schedule the probe at call site
     provide a template method probe.Load(xxx.Init, interval)
     zero interval means run once.
 
-[ ] If a probe is scheduled to run at N interval, the interval is measured from
-    the end of the previous run instead of at a fixed timer interval. This is
-    to accommodate a probe which takes a long time to complete.
-
-[ ] create a new branch "display" 
-    default display to terminal
-    create  display master
-    add display node (console, http server)
+[ ] provide a way to test run individual module
 

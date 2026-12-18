@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-const interval = 1 * time.Hour
+const interval = 60 * time.Second
 
 func send(out chan<- string) {
 	out <- "Alive"
@@ -14,7 +14,6 @@ func send(out chan<- string) {
 
 func Load(out chan<- string) {
 	go func() {
-		const interval = 1 * time.Hour
 		ticker := time.NewTicker(interval)
 		defer ticker.Stop()
 		for {

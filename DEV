@@ -7,9 +7,15 @@
 
 == Upgrade a dependency
 
-Upgrading a package dependency to a newer version is intentionally a manually
-process in Go.
+Upgrading a package dependency to a newer version is a manual process in Go.
 
+  // lists every module your Go project depends on (the main module plus all
+  // direct and indirect dependencies) and shows which ones have newer versions
+  // available.
   $ go list -m -u all
-  $ go get pkg@latest
+
+  // upgrade the packages
+  $ go get <pkg>@latest
+
+  // update the project
   $ go mod tidy

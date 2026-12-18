@@ -4,18 +4,36 @@
 
   $ go install github.com/davidfung/peacock@latest
 
+== Display
+
+Current peacock only supports console display mode.  In the future, other 
+display mode can be supported, such as http, log file, etc.
+
 == Probe
 
 A probe is a piece of code that scan an object of and report anything
 interesting.
 
-It provides a Load() function to load the probe.  The Load() function takes one
-argument of type chan<- string (write-only channel of string).  It returns
-nothing.
+It provides a Load() function to load the probe.  
+
+A probe Load() function takes two arguments of type chan<- string (write-only
+channel of string) and duration (run interval).  It returns nothing.
+
+Each probe can be individually tested via go test command line.
+
+It should be the calling program that determines how often a probe is run.
 
 The probes are not packaged inside an "internal" folder because although they
 are not supposed to be used standalone, there is no technical reason to make
 them internal to the project.
+
+If a probe is scheduled to run at N interval, the interval is measured from
+the end of the previous run instead of at a fixed timer interval. This is
+to accommodate a probe which takes a long time to complete.
+
+There may be a time delay before the time the sytem display the message and
+the time the proble send the message.  For time sensitive information, the
+probe should add its own time stamp to its messages.
 
 === A list of potential probes
 

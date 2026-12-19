@@ -12,7 +12,7 @@ import (
 	"github.com/m-lab/ndt7-client-go/spec"
 )
 
-const interval = 1 * time.Hour
+const interval = 1 * time.Minute
 
 // measure runs one test and returns the last client-side speed reading in Mbps.
 func measure(

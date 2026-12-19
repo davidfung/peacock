@@ -21,7 +21,7 @@ channel of string) and duration (run interval).  It returns nothing.
 
 Each probe can be individually tested via go test command line.
 
-It should be the calling program that determines how often a probe is run.
+It should be at the call site that determines how often a probe is run.
 
 The probes are not packaged inside an "internal" folder because although they
 are not supposed to be used standalone, there is no technical reason to make

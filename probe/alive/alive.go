@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-const interval = 60 * time.Second
+const interval = 15 * time.Second
 
 func send(out chan<- string) {
 	out <- "Alive"

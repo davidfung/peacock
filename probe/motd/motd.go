@@ -9,7 +9,7 @@ import (
 	"github.com/davidfung/motd"
 )
 
-const interval = 24 * time.Hour
+const interval = 30 * time.Second
 
 func send(out chan<- string) {
 	msg := motd.Next()

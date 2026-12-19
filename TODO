@@ -1,5 +1,18 @@
 = TODO
 
+[ ] add probe module
+    - skeleton done
+
+[ ] add display module
+    - NEXT make all message diplay go through this module,
+      including "Welcome to peacock"
+
+[ ] understand why probe message alive does not show first.
+
+[x] alive - 15 seconds
+    motd - 30 seconds
+    speed - 1 minutes
+
 [ ] schedule the probe at call site
     provide a template method probe.Load(xxx.Init, interval)
     zero interval means run once.
